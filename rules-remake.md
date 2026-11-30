@@ -323,6 +323,7 @@ so posting the maximum lifted the price the Emperor paid him.
    A human seller gets the usual trade notice (§3.5) and keeps the offer
    screen's amount as his cap. Since §3.7 a computer deals with one partner per
    good. Under Atari rules the computers still trade with the Emperor only.
+
 2. **Emperor scarcity pricing.** The Emperor's stock is rolled per ruler's turn
    (`refreshEmperorStock`, now called *before* `updateEmperorPrices`), and the
    average of the rulers' prices is scaled by his stock:
@@ -345,18 +346,22 @@ so posting the maximum lifted the price the Emperor paid him.
    the intended speculation; it needs cash and a year of storage (the granary
    rots 1–50 % at every harvest, about 25 % on average), and the simulation does
    not cover it (the computers never speculate). Atari keeps factor 1.
+
 3. **A ruler cannot move the price he trades at.** In the Remake with two or
    more rulers, the Emperor's average leaves out the ruler whose turn it is
    (`updateEmperorPrices(state, trader)`). The others' posted prices still count,
    so a rival can nudge the Emperor against you (weight `1 / (rulers - 1)`).
+
 4. **Wider price band.** The offer screen allows 50..200 for grain (steps of
    5) and 1000..4000 for land (per 1000 ha, shown per 500: 500..2000) instead
    of 75..125 and 1500..2500; Atari keeps the old band. The price is still one
    number for both directions.
+
 5. **An offer can be zero.** No 10 % minimum any more. New rulers start at
    10 %; afterwards each slider remembers its relative position, so for example
    40 % continues to offer 40 % of the stock that can be offered next year.
    Atari continues to reset the amounts and enforce its 10 % minimum.
+
 6. **Land keeps buildings and the realm** (`spareLand`, `maxBuy`, `maxSale`).
    Under Atari rules a sale can raze markets and mills (`landShortage`: 600 ha
    of building land per market, 1000 per mill) or depose the seller (land plus
