@@ -15,7 +15,7 @@ import { loadProfiles, type Profile, saveProfiles } from "../model/profiles.ts"
 import { getRuleset } from "../model/ruleset.ts"
 import { saveGame } from "../model/save.ts"
 import { setState } from "../model/session.ts"
-import { reportGameStart } from "../model/stats.ts"
+import { statsWrite } from "../model/stats.ts"
 import { startRuler } from "../model/turn.ts"
 import type { Difficulty, GameState } from "../model/types.ts"
 import { playerAt } from "../model/types.ts"
@@ -54,7 +54,7 @@ export class NewGame extends GameScene {
       p.portrait = freeColor(state.players, index, p.portrait)
     })
     state.sp = 1
-    reportGameStart()
+    void statsWrite("kaiser2")
 
     // KAISERB:2380 - the first ruler also ages and scores on their first turn.
     startRuler(state)
