@@ -5,7 +5,7 @@ import { getLang, setLang, t } from "../i18n/i18n.ts"
 import { getRuleset, toggleRuleset } from "../model/ruleset.ts"
 import { hasSave, loadGame } from "../model/save.ts"
 import { setState } from "../model/session.ts"
-import { readGlobalGames } from "../model/stats.ts"
+import { statsRead } from "../model/stats.ts"
 import { hasInstallPrompt, promptInstall } from "../pwa.ts"
 import { alert } from "../ui/dialog.ts"
 import { FocusGroup } from "../ui/focus.ts"
@@ -73,8 +73,8 @@ export class Menu extends GameScene {
     // install modal can hide it (DOM always renders above the canvas).
     const { element, setCount } = creditsFooter()
     const footer = this.add.dom(0, panelsY + panelH + 14, element).setOrigin(0, 0)
-    void readGlobalGames().then((games) => {
-      if (games !== null) setCount(games)
+    void statsRead("kaiser2").then((stats) => {
+      if (stats !== null) setCount(stats.accesscounts)
     })
 
     Panel.decorate(this, rightX, panelsY, rightW, panelH)
