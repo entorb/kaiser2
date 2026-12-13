@@ -6,7 +6,7 @@ import { getRuleset, toggleRuleset } from "../model/ruleset.ts"
 import { hasSave, loadGame } from "../model/save.ts"
 import { setState } from "../model/session.ts"
 import { statsRead } from "../model/stats.ts"
-import { hasInstallPrompt, promptInstall } from "../pwa.ts"
+import { hasInstallPrompt, installPlatform, promptInstall } from "../pwa.ts"
 import { alert } from "../ui/dialog.ts"
 import { FocusGroup } from "../ui/focus.ts"
 import { fullscreenButton } from "../ui/fullscreen.ts"
@@ -154,10 +154,9 @@ export class Menu extends GameScene {
             return
           }
           footer.setVisible(false)
-          void alert(this, t("menu.installTitle"), [
-            `${t("menu.installAndroid")} ${t("menu.installAndroidText")}`,
-            `${t("menu.installIphone")} ${t("menu.installIphoneText")}`,
-          ]).then(() => footer.setVisible(true))
+          void alert(this, t("menu.installTitle"), [t(`menu.install.${installPlatform()}`)]).then(
+            () => footer.setVisible(true),
+          )
         },
       })
       install.bind(group)

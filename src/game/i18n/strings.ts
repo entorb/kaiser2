@@ -33,16 +33,22 @@ export const STRINGS = {
   "menu.rulesRemake": { de: "Regeln: Remake", en: "Rules: Remake" },
   "menu.gamesPlayed": { de: "{n} Reiche regiert", en: "{n} realms ruled" },
   "menu.shareCopied": { de: "Gut!", en: "Aye!" },
-  "menu.installTitle": { de: "App installieren", en: "Install the app" },
-  "menu.installAndroid": { de: "Android:", en: "Android:" },
-  "menu.installAndroidText": {
-    de: 'Menü (3 Punkte) → "Zum Startbildschirm hinzufügen"',
-    en: 'Menu (3 dots) → "Add to Home screen"',
+  "menu.installTitle": { de: "Als App installieren", en: "Install as app" },
+  "menu.install.android": {
+    de: 'Chrome-Menü (3 Punkte) → "Zum Startbildschirm hinzufügen"',
+    en: 'Chrome menu (3 dots) → "Add to Home screen"',
   },
-  "menu.installIphone": { de: "iPhone:", en: "iPhone:" },
-  "menu.installIphoneText": {
-    de: 'Teilen-Symbol → "Zum Home-Bildschirm"',
-    en: 'Share icon → "Add to Home Screen"',
+  "menu.install.ios": {
+    de: 'Safari Teilen-Symbol → "Zum Home-Bildschirm"',
+    en: 'Safari share icon → "Add to Home Screen"',
+  },
+  "menu.install.mac": {
+    de: 'Safari → Ablage → "Zum Dock hinzufügen"',
+    en: 'Safari → File → "Add to Dock"',
+  },
+  "menu.install.desktop": {
+    de: "Chrome oder Edge → Installieren-Symbol in der Adressleiste",
+    en: "Chrome or Edge → install icon in address bar",
   },
   "menu.creditsSource": {
     de: "Nach dem Atari-Quelltext von 1989, geteilt von",
